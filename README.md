@@ -230,9 +230,8 @@ M2 menunjukkan test Pilihan B minggu 10 sudah menutup celah yang menurut panduan
 
 Mock hanya mengembalikan status yang ditentukan sendiri, jadi tidak membuktikan registry, RPC, atau frontend nyata. `testGateAgainstRealRegistry` adalah integrasi lokal dua kontrak, bukan end-to-end DApp.
 
-### Refleksi (draf, tulis ulang dengan kata-kata sendiri, 100–150 kata)
+### Refleksi
 
-> Suite minggu 10 tidak memeriksa event `InspectionRevoked`; menurut panduan, mutasi M2 tidak tertangkap oleh 16 test lama. Di repo saya M2 ikut tertangkap oleh `testRevokeEmitsReasonEventMatchingStorage` dari Pilihan B, jadi pekerjaan minggu 10 ternyata berguna sebagai pelindung audit. Keterbatasan yang saya catat: `RegistryReadMockWeek11` hanya mengembalikan status buatan, dan fuzz dua record tidak pernah mencoba zero ID. Test individual paling penting adalah `testNonAdminCannotRevokeRegulatorRole`. Coverage V2 sudah 100%, tetapi `revokeRole` berasal dari library sehingga perilakunya tidak ikut diukur; ketika revokeRole dibuat terbuka untuk semua orang, 35 test tetap hijau. Coverage tinggi belum berarti semua jalur berbahaya sudah diuji.
 
 ### Deklarasi penggunaan AI (minggu 11)
 
