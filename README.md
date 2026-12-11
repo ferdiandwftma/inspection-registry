@@ -123,8 +123,7 @@ Mitigasinya: ubah state sebelum panggilan eksternal, pakai `ReentrancyGuard` bil
 
 `reasonHash` hanya fingerprint; kontrak tidak tahu apakah dokumen alasannya ada atau benar. Inspeksi yang sudah REVOKED tidak bisa diaktifkan atau diajukan ulang dengan ID yang sama. Satu address masih boleh memegang role vendor dan regulator sekaligus.
 
-### Refleksi (draf, tulis ulang dengan kata-kata sendiri, 100–150 kata)
-
+### Refleksi
 > Asumsi V1 yang berubah adalah bahwa pencabutan cukup mengubah status. Di V2 pencabutan harus disertai alasan, dan saya ingin memastikan alasan itu bisa dipercaya sebagai catatan audit. Test yang menangkap bug adalah `testRevokeEmitsReasonEventMatchingStorage`: ketika actor pada event `InspectionRevoked` diganti `address(0)`, hanya test ini yang gagal, sementara 16 test acuan tetap lulus. Artinya event bisa salah tanpa ketahuan kalau tidak diperiksa secara khusus. `testSecondRevokeRejectedKeepsOriginalReason` menunjukkan bahwa guard `atStatus` juga melindungi alasan asli dari penimpaan. Risiko yang belum diatasi: `reasonHash` tidak membuktikan dokumen alasannya benar, dan belum ada cara resmi untuk mengoreksi pencabutan yang keliru.
 
 ### Deklarasi penggunaan AI
