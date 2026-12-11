@@ -215,7 +215,7 @@ M2 menunjukkan test Pilihan B minggu 10 sudah menutup celah yang menurut panduan
 
 | | |
 |---|---|
-| Reviewer | **(isi nama pasangan setelah review)** |
+| Reviewer | Achmad Rafi (2313000018) |
 | Temuan | Tidak ada test yang memanggil `revokeRole` dari akun non-admin. Mutasi M3 (override `revokeRole` tanpa `onlyRole(getRoleAdmin(role))`) → **35 passing, 0 failing** (`07-M3-...SEBELUM-test-individual.txt`) |
 | Dampak bug | vendor atau orang luar bisa mencabut regulator sehingga approve/revoke berhenti total |
 | Respons | Menulis test dulu, membuktikannya gagal pada M3, memulihkan kode. Kontrak V2 sendiri sudah benar, jadi tidak ada perubahan produksi |
