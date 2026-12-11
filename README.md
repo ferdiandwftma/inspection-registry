@@ -5,8 +5,8 @@ Praktikum Blockchain & Distributed Ledger Technology
 | | |
 |---|---|
 | Nama | Ferdian Dwi Ditama |
-| NIM | 23130000004 |
-| URL repo | https://github.com/(username-github-ferdian)/inspection-registry |
+| NIM | 2313000004 |
+| URL repo | https://github.com/ferdiandwftma/inspection-registry |
 
 ## Lingkungan
 
@@ -133,7 +133,7 @@ Mitigasinya: ubah state sebelum panggilan eksternal, pakai `ReentrancyGuard` bil
 |---|---|
 | Alat | Claude (Anthropic) |
 | Bagian yang dibantu | Rekonstruksi V1, penyalinan kode acuan V2 dari panduan, 3 test Pilihan B, mutasi pembukti, draf README dan refleksi |
-| Cara verifikasi | **(isi sendiri setelah menjalankan ulang di laptop)** |
+| Cara verifikasi | Menjalankan ulang `npm ci` dan seluruh test di WSL (37 passing); membaca ketiga test Pilihan B dan mencocokkannya dengan expected behavior |
 
 ---
 
@@ -241,4 +241,4 @@ Mock hanya mengembalikan status yang ditentukan sendiri, jadi tidak membuktikan 
 |---|---|
 | Alat | Claude (Anthropic) |
 | Bagian yang dibantu | Penyalinan 12 test acuan dari panduan, mutasi M1–M3, 2 regression test individual, draf README dan refleksi |
-| Cara verifikasi | **(isi sendiri setelah menjalankan ulang di laptop)** |
+| Cara verifikasi | Menjalankan 37 test dan coverage di WSL; mengulang sendiri mutasi `revokeRole` tanpa kontrol admin (36 passing, 1 failing) lalu memulihkannya (37 passing) |
