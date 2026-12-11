@@ -1,0 +1,78 @@
+### M3 dengan test individual: revokeRole di-override tanpa onlyRole(getRoleAdmin(role))
+@@ -41,6 +41,11 @@
+         _grantRole(REGULATOR_ROLE, regulator_);
+     }
+ 
++    // MUTASI M3: revokeRole tanpa pemeriksaan admin
++    function revokeRole(bytes32 role, address account) public override {
++        _revokeRole(role, account);
++    }
++
+     modifier atStatus(bytes32 id, Status expected) {
+         Status actual = records[id].status;
+         if (actual != expected) revert InvalidStatus(id, expected, actual);
+
+$ npx hardhat test solidity
+
+Compiled 6 Solidity files with solc 0.8.39 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistryMockWeek11.t.sol:InspectionRegistryMockWeek11Test
+    ✔ testMockRevokedRejected()
+    ✔ testMockDependencyFailurePropagates()
+    ✔ testMockApprovedAccepted()
+    ✔ testGateAgainstRealRegistry()
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testSubmitStoresRecord()
+    ✔ testRegulatorCanApprove()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmitReverts()
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+  contracts/InspectionRegistryV2RevocationReason.t.sol:InspectionRegistryV2RevocationReasonTest
+    ✔ testSecondRevokeRejectedKeepsOriginalReason()
+    ✔ testRevokeEmitsReasonEventMatchingStorage()
+    ✔ testReasonsAreStoredPerInspection()
+
+  contracts/InspectionRegistryWeek11RoleAdmin.t.sol:InspectionRegistryWeek11RoleAdminTest
+    1) testNonAdminCannotRevokeRegulatorRole()
+    ✔ testAdminRevokeRegulatorTakesEffect()
+
+  contracts/InspectionRegistryWeek11.t.sol:InspectionRegistryWeek11Test
+    ✔ testUnauthorizedBeforeStateValidation()
+    ✔ testSameTimestampDoesNotImplyWrongOrder()
+    ✔ testRevokeAuditEventAndReason()
+    ✔ testFuzzTwoRecordsRemainIndependent(bytes32,bytes32) (runs: 256)
+    ✔ testFuzzDuplicateCannotChangeEvidence(bytes32) (runs: 256)
+    ✔ testConstructorRejectsZeroRegulator()
+    ✔ testConstructorRejectsZeroAdmin()
+    ✔ testAllTwelveStateOperationPairs()
+
+
+  36 passing
+  1 failing
+
+  1) InspectionRegistryWeek11RoleAdminTest#testNonAdminCannotRevokeRegulatorRole()
+    Error: non-admin revoked regulator
+      at InspectionRegistryWeek11RoleAdminTest.testNonAdminCannotRevokeRegulatorRole (contracts/InspectionRegistryWeek11RoleAdmin.t.sol:49)
+
+
