@@ -1,0 +1,54 @@
+### Mutasi pembukti Pilihan B: InspectionRevoked mencatat actor address(0)
+@@ -84,6 +84,6 @@
+         revocationReasons[id] = reasonHash;
+ 
+         emit StatusChanged(id, Status.APPROVED, Status.REVOKED, msg.sender);
+-        emit InspectionRevoked(id, reasonHash, msg.sender);
++        emit InspectionRevoked(id, reasonHash, address(0));
+     }
+ }
+
+$ npx hardhat test solidity
+
+Compiled 3 Solidity files with solc 0.8.39 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testSubmitStoresRecord()
+    ✔ testRegulatorCanApprove()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmitReverts()
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+  contracts/InspectionRegistryV2RevocationReason.t.sol:InspectionRegistryV2RevocationReasonTest
+    ✔ testSecondRevokeRejectedKeepsOriginalReason()
+    1) testRevokeEmitsReasonEventMatchingStorage()
+    ✔ testReasonsAreStoredPerInspection()
+
+
+  22 passing
+  1 failing
+
+  1) InspectionRegistryV2RevocationReasonTest#testRevokeEmitsReasonEventMatchingStorage()
+    Error: wrong actor
+      at InspectionRegistryV2RevocationReasonTest.testRevokeEmitsReasonEventMatchingStorage (contracts/InspectionRegistryV2RevocationReason.t.sol:66)
+
+
