@@ -1,0 +1,15 @@
+$ npx hardhat test solidity   (baseline V1)
+
+Compiled 2 Solidity files with solc 0.8.39 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testSubmitStoresRecord()
+    ✔ testRegulatorCanApprove()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmitReverts()
+
+
+  4 passing
+
